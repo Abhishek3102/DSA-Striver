@@ -21,7 +21,8 @@ int func(vector<int> arr, int hourly)
     int totalHrs = 0;
     for (int i = 0; i < arr.size(); i++)
     {
-        totalHrs += ceil((double)arr[i] / (double)hourly);
+        // totalHrs += ceil((double)arr[i] / (double)hourly);
+        totalHrs += (arr[i] + hourly - 1) / hourly;
     }
     return totalHrs;
 }

@@ -31,8 +31,8 @@ int fDP(int index, vector<int> &arr, vector<int> &dp)
     if (dp[index] != -1)
         return dp[index];
 
-    int pick = arr[index] + f(index - 2, arr, dp);
-    int notPick = 0 + f(index - 1, arr, dp);
+    int pick = arr[index] + fDP(index - 2, arr, dp);
+    int notPick = 0 + fDP(index - 1, arr, dp);
 
     return dp[index] = max(pick, notPick);
 }

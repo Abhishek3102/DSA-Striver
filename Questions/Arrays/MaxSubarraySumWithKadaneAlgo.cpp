@@ -78,3 +78,43 @@ int main()
     cout << maxSubarraySumOptimal(arr, n) << endl;
     return 0;
 }
+
+// what if instead of max sum, elements were to be returned
+class Solution
+{
+public:
+    // Changed return type from int to vector<int>
+    vector<int> maxSubArrayElements(vector<int> &nums)
+    {
+        int n = nums.size();
+        long long sum = 0;
+        long long maxi = LONG_LONG_MIN;
+        int start = 0, ansStart = -1, ansEnd = -1;
+
+        for (int i = 0; i < n; i++)
+        {
+            if (sum == 0)
+            {
+                start = i;
+            }
+
+            sum += nums[i];
+
+            if (sum > maxi)
+            {
+                maxi = sum;
+                ansStart = start;
+                ansEnd = i;
+            }
+
+            if (sum < 0)
+            {
+                sum = 0;
+            }
+        }
+
+        // Use the tracked indices to copy out the winning elements
+        // This creates a vector from the range [ansStart, ansEnd] inclusive
+        return vector<int>(nums.begin() + ansStart, nums.begin() + ansEnd + 1);
+    }
+};

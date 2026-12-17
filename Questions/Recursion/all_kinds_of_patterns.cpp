@@ -103,6 +103,9 @@ bool printOnly1Subsequence(int index, vector<int> &ds, vector<int> &arr, int n, 
 
 int countSubsequences(int index, int s, int sum, vector<int> arr, int n)
 {
+    // if array contains only positive numbers
+    if (s > sum)
+        return 0;
     if (index == n)
     {
         // condition satisfied

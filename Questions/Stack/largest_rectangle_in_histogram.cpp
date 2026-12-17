@@ -103,6 +103,33 @@ int findMaxAreaHisto(vector<int> arr)
     return maxArea;
 }
 
+/*
+
+int largestRectangleArea(vector<int>& heights) {
+
+        int n = heights.size();
+
+        vector<int> prev = pse(heights);
+        vector<int> next = nse(heights);
+
+        int maxArea = 0;
+
+        for (int i = 0; i < n; i++) {
+
+            // Calculate width using previous and next smaller indices
+            int width = next[i] - prev[i] - 1;
+
+            // Calculate rectangle area
+            int area = heights[i] * width;
+
+            maxArea = max(maxArea, area);
+        }
+
+        return maxArea;
+    }
+
+*/
+
 int main()
 {
     vector<int> arr = {3, 2, 10, 11, 5, 10, 6, 3};

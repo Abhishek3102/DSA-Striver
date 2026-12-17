@@ -1,13 +1,19 @@
 /*
 Here's your code with detailed explanatory comments.
+*/
 
-```cpp
-class Solution {
+#include <bits/stdc++.h>
+using namespace std;
+
+class Solution
+{
 public:
-    int myAtoi(string s) {
+    int myAtoi(string s)
+    {
 
         // If the string is empty, there is nothing to convert.
-        if(s.size() == 0) return 0;
+        if (s.size() == 0)
+            return 0;
 
         int i = 0;
 
@@ -20,7 +26,8 @@ public:
         //
         // Keep moving until a non-space character is found.
         // --------------------------------------------------------
-        while(i < s.size() && s[i] == ' '){
+        while (i < s.size() && s[i] == ' ')
+        {
             i++;
         }
 
@@ -49,7 +56,7 @@ public:
         long ans = 0;
 
         // Check whether the number is negative.
-        if(s[0] == '-')
+        if (s[0] == '-')
             sign = -1;
 
         int MAX = INT_MAX;
@@ -58,7 +65,8 @@ public:
         // Skip '+' or '-' before reading digits.
         i = (s[0] == '+' || s[0] == '-') ? 1 : 0;
 
-        while(i < s.size()){
+        while (i < s.size())
+        {
 
             // Stop when a non-digit character is found.
             //
@@ -67,7 +75,7 @@ public:
             //     ^
             //
             // Parsing stops here.
-            if(!isdigit(s[i]))
+            if (!isdigit(s[i]))
                 break;
 
             // Convert the current digit character into an integer
@@ -85,11 +93,11 @@ public:
             ans = ans * 10 + s[i] - '0';
 
             // Check overflow for negative numbers.
-            if(sign == -1 && -ans < MIN)
+            if (sign == -1 && -ans < MIN)
                 return MIN;
 
             // Check overflow for positive numbers.
-            if(sign == 1 && ans > MAX)
+            if (sign == 1 && ans > MAX)
                 return MAX;
 
             i++;
@@ -99,6 +107,7 @@ public:
         return (int)(sign * ans);
     }
 };
+/*
 ```
 
 ---

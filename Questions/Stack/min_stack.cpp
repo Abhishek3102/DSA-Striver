@@ -34,7 +34,7 @@ public:
         if (s.empty())
             s.push({val, val});
         else
-            s.push({val, min(val, s.top().second)});
+            s.push({val, min(val, s.top().second)}); // compare current value with minimum recorded till now, s.top().second() stores that minimum
     }
 
     void pop()
